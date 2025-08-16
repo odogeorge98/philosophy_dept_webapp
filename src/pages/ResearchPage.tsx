@@ -41,6 +41,23 @@ interface Partner {
   link: string;
 }
 
+interface ResearchFocus {
+  id: number;
+  title: string;
+  description: string;
+  icon: string;
+}
+
+interface ResearchGroup {
+  id: number;
+  name: string;
+  description: string;
+  leader: string;
+  members: number;
+  link: string;
+  icon: string;
+}
+
 const dummyPublications: Publication[] = [
   {
     id: 1,
@@ -48,8 +65,8 @@ const dummyPublications: Publication[] = [
     date: '2025-06-15',
     type: 'Journal Article',
     badge: 'NEW',
-    excerpt: 'An in-depth analysis of machine consciousness...',
-    author: 'Jane Doe',
+    excerpt: 'An in-depth analysis of machine consciousness and its philosophical implications.',
+    author: 'Prof. Jane Doe',
     imageUrl: 'https://source.unsplash.com/random/400x300?brain',
   },
   {
@@ -57,11 +74,19 @@ const dummyPublications: Publication[] = [
     title: 'Ethics of Emerging Technologies',
     date: '2025-05-20',
     type: 'Conference Paper',
-    excerpt: 'Exploring moral frameworks for novel tech...',
-    author: 'John Smith',
+    excerpt: 'Exploring moral frameworks for novel technologies in African contexts.',
+    author: 'Dr. John Smith',
     imageUrl: 'https://source.unsplash.com/random/400x300?technology',
   },
-  // …more items
+  {
+    id: 3,
+    title: 'African Epistemologies',
+    date: '2025-04-12',
+    type: 'Book Chapter',
+    excerpt: 'Reconceptualizing knowledge systems from indigenous African perspectives.',
+    author: 'Prof. Adebayo Williams',
+    imageUrl: 'https://source.unsplash.com/random/400x300?africa',
+  },
 ];
 
 const dummyGrants: Grant[] = [
@@ -72,7 +97,7 @@ const dummyGrants: Grant[] = [
     period: '2025–2026',
     status: 'active',
     amount: '$50,000',
-    description: 'Supports research on AI integration in society.',
+    description: 'Supports research on AI integration in African societies.',
   },
   {
     id: 2,
@@ -81,40 +106,47 @@ const dummyGrants: Grant[] = [
     period: '2024–2025',
     status: 'completed',
     amount: '$30,000',
-    description: 'Funded studies in classical ethics.',
+    description: 'Funded studies in classical ethics and contemporary applications.',
   },
-  // …more items
+  {
+    id: 3,
+    title: 'Decolonizing Knowledge Systems',
+    organization: 'African Research Council',
+    period: '2025–2027',
+    status: 'active',
+    amount: '$75,000',
+    description: 'Examining colonial impacts on African philosophical traditions.',
+  },
 ];
 
 const dummyInnovations: Innovation[] = [
   {
     id: 1,
     title: 'Quantum Mind Hypothesis',
-    author: 'Alice Brown',
+    author: 'Dr. Alice Brown',
     date: '2025-04-10',
-    excerpt: 'Proposes a quantum basis for consciousness...',
+    excerpt: 'Proposes a quantum basis for consciousness with African metaphysical perspectives.',
     icon: '🧠',
   },
   {
     id: 2,
     title: 'Blockchain for Knowledge Sharing',
-    author: 'Bob Green',
+    author: 'Prof. Bob Green',
     date: '2025-03-22',
-    excerpt: 'Using distributed ledgers to share academic resources...',
+    excerpt: 'Using distributed ledgers to preserve and share indigenous philosophical resources.',
     icon: '🔗',
   },
-  // …more items
 ];
 
 const dummyPartners: Partner[] = [
   {
     id: 1,
-    name: 'Global Research Institute',
+    name: 'African Philosophy Institute',
     logoUrl: 'https://source.unsplash.com/random/120x120?institution',
-    description: 'A leading center for interdisciplinary research.',
+    description: 'A leading center for African philosophical research.',
     stats: [
-      { label: 'Projects', value: '120+' },
-      { label: 'Publications', value: '300+' },
+      { label: 'Projects', value: '28+' },
+      { label: 'Publications', value: '150+' },
     ],
     link: '#',
   },
@@ -122,14 +154,70 @@ const dummyPartners: Partner[] = [
     id: 2,
     name: 'Tech Ethics Lab',
     logoUrl: 'https://source.unsplash.com/random/120x120?lab',
-    description: 'Focuses on ethical implications of new tech.',
+    description: 'Focuses on ethical implications of new technologies in Africa.',
     stats: [
-      { label: 'Studies', value: '45' },
-      { label: 'Grants', value: '10' },
+      { label: 'Studies', value: '15' },
+      { label: 'Grants', value: '8' },
     ],
     link: '#',
   },
-  // …more items
+];
+
+const researchFocuses: ResearchFocus[] = [
+  {
+    id: 1,
+    title: "African Philosophy",
+    description: "Exploring traditional and contemporary African thought systems and their relevance in the modern world.",
+    icon: "🌍",
+  },
+  {
+    id: 2,
+    title: "Ethics & Society",
+    description: "Examining moral frameworks for social justice, governance, and community development in African contexts.",
+    icon: "⚖️",
+  },
+  {
+    id: 3,
+    title: "Philosophy of Science",
+    description: "Investigating epistemological foundations of scientific knowledge with African perspectives.",
+    icon: "🔬",
+  },
+  {
+    id: 4,
+    title: "Metaphysics & Consciousness",
+    description: "Studying fundamental questions of reality, existence, and human consciousness.",
+    icon: "🌀",
+  },
+];
+
+const researchGroups: ResearchGroup[] = [
+  {
+    id: 1,
+    name: "African Thought Research Group",
+    description: "Dedicated to preserving and advancing indigenous African philosophical traditions.",
+    leader: "Prof. Ngozi Chukwu",
+    members: 15,
+    link: "#",
+    icon: "📜",
+  },
+  {
+    id: 2,
+    name: "Ethics and Technology Forum",
+    description: "Examining ethical implications of emerging technologies in African societies.",
+    leader: "Dr. Femi Adebayo",
+    members: 12,
+    link: "#",
+    icon: "🤖",
+  },
+  {
+    id: 3,
+    name: "Philosophy of Education Unit",
+    description: "Developing philosophical foundations for educational reforms in Nigeria.",
+    leader: "Prof. Ibrahim Musa",
+    members: 10,
+    link: "#",
+    icon: "🎓",
+  },
 ];
 
 const ResearchPage: React.FC = () => {
@@ -155,25 +243,66 @@ const ResearchPage: React.FC = () => {
         {/* Header */}
         <header className={styles['research-header']}>
           <div className={styles['research-header-overlay']}>
-            <h1>Cutting-Edge Philosophy Research</h1>
-            <p>Discover publications, grants, innovations, and partnerships shaping the future of thought.</p>
+            <h1>Philosophy Research at University of Calabar</h1>
+            <p>Advancing knowledge through critical inquiry and African philosophical perspectives</p>
           </div>
-          {/* <div className={styles['research-header-decoration']}>
-            <div className={styles['decoration-circle']}>📖</div>
-            <div className={styles['decoration-circle']}>🧠</div>
-            <div className={styles['decoration-circle']}>🌐</div>
-          </div> */}
         </header>
+
+        {/* Research Focuses */}
+        <section className={styles['research-section']}>
+          <div className={styles['section-header']}>
+            <h2 className={styles['section-title']}>Research Focus Areas</h2>
+            <p className={styles['section-subtitle']}>Core philosophical domains we specialize in</p>
+          </div>
+          
+          <div className={styles['focus-grid']}>
+            {researchFocuses.map(focus => (
+              <div key={focus.id} className={styles['focus-card']}>
+                <div className={styles['focus-icon']}>{focus.icon}</div>
+                <h3>{focus.title}</h3>
+                <p>{focus.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Research Groups */}
+        <section className={styles['research-section']}>
+          <div className={styles['section-header']}>
+            <h2 className={styles['section-title']}>Research Groups</h2>
+            <p className={styles['section-subtitle']}>Collaborative teams advancing philosophical inquiry</p>
+          </div>
+          
+          <div className={styles['groups-grid']}>
+            {researchGroups.map(group => (
+              <div key={group.id} className={styles['group-card']}>
+                <div className={styles['group-header']}>
+                  <div className={styles['group-icon']}>{group.icon}</div>
+                  <div>
+                    <h3>{group.name}</h3>
+                    <div className={styles['group-meta']}>
+                      <span>Led by: {group.leader}</span>
+                      <span>{group.members} members</span>
+                    </div>
+                  </div>
+                </div>
+                <p>{group.description}</p>
+                <a href={group.link} className={styles['group-link']}>View Group</a>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* Publications Section */}
         <section className={styles['research-section']}>
           <div className={styles['section-header']}>
-            <h2 className={styles['section-title']}>Latest Publications</h2>
+            <h2 className={styles['section-title']}>Recent Publications</h2>
             <div className={styles['section-filter']}>
               <select value={filter} onChange={e => { setFilter(e.target.value); setCurrentPage(1); }}>
                 <option>All</option>
                 <option>Journal Article</option>
                 <option>Conference Paper</option>
+                <option>Book Chapter</option>
               </select>
               <div className={styles['search-box']}>
                 <input
@@ -203,7 +332,8 @@ const ResearchPage: React.FC = () => {
                   <p>{pub.excerpt}</p>
                   <div className={styles['pub-author']}><strong>By:</strong> {pub.author}</div>
                   <div className={styles['pub-actions']}>
-                    <a href="#" className={styles['read-more']}>Read More</a>
+                    <a href="#" className={styles['read-more']}>Read Abstract</a>
+                    <a href="#" className={styles['download']}>Download PDF</a>
                   </div>
                 </div>
               </div>
@@ -211,46 +341,51 @@ const ResearchPage: React.FC = () => {
           </div>
 
           {/* Pagination */}
-          <div className={styles['pagination-container']}>
-            <div className={styles['pagination-info']}>
-              Showing {pagedPubs.length} of {totalPubs} publications
-            </div>
-            <div className={styles['pagination-controls']}>
-              <button
-                className={`${styles['pagination-button']} prev`}
-                disabled={currentPage === 1}
-                onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
-              >
-                ‹
-              </button>
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
+          {totalPages > 1 && (
+            <div className={styles['pagination-container']}>
+              <div className={styles['pagination-info']}>
+                Showing {pagedPubs.length} of {totalPubs} publications
+              </div>
+              <div className={styles['pagination-controls']}>
                 <button
-                  key={page}
-                  className={`${styles['pagination-button']} ${page === currentPage ? 'active' : ''}`}
-                  onClick={() => setCurrentPage(page)}
+                  className={`${styles['pagination-button']} prev`}
+                  disabled={currentPage === 1}
+                  onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                 >
-                  {page}
+                  ‹
                 </button>
-              ))}
-              <button
-                className={`${styles['pagination-button']} next`}
-                disabled={currentPage === totalPages}
-                onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
-              >
-                ›
-              </button>
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
+                  <button
+                    key={page}
+                    className={`${styles['pagination-button']} ${page === currentPage ? styles['active'] : ''}`}
+                    onClick={() => setCurrentPage(page)}
+                  >
+                    {page}
+                  </button>
+                ))}
+                <button
+                  className={`${styles['pagination-button']} next`}
+                  disabled={currentPage === totalPages}
+                  onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                >
+                  ›
+                </button>
+              </div>
             </div>
-          </div>
+          )}
         </section>
 
         {/* Grants & Fellowships */}
         <section className={styles['research-section']}>
-          <h2 className={styles['section-title']}>Grants & Fellowships</h2>
+          <div className={styles['section-header']}>
+            <h2 className={styles['section-title']}>Grants & Fellowships</h2>
+            <p className={styles['section-subtitle']}>Current and completed research funding</p>
+          </div>
           <div className={styles['grants-list-container']}>
             {dummyGrants.map(grant => (
               <div key={grant.id} className={styles['grant-item']}>
                 <span className={`${styles['grant-status']} ${styles[grant.status]}`}>
-                  {grant.status === 'active' ? 'Open' : 'Closed'}
+                  {grant.status === 'active' ? 'Active' : 'Completed'}
                 </span>
                 <div className={styles['grant-details']}>
                   <h3>{grant.title}</h3>
@@ -268,7 +403,10 @@ const ResearchPage: React.FC = () => {
 
         {/* Innovations & Theories */}
         <section className={styles['research-section']}>
-          <h2 className={styles['section-title']}>Innovations & Theories</h2>
+          <div className={styles['section-header']}>
+            <h2 className={styles['section-title']}>Innovations & Theories</h2>
+            <p className={styles['section-subtitle']}>Novel philosophical frameworks and concepts</p>
+          </div>
           <div className={styles['innovations-grid-container']}>
             {dummyInnovations.map(item => (
               <div key={item.id} className={styles['innovation-card']}>
@@ -288,7 +426,10 @@ const ResearchPage: React.FC = () => {
 
         {/* Collaborations & Partnerships */}
         <section className={styles['research-section']}>
-          <h2 className={styles['section-title']}>Collaborations & Partnerships</h2>
+          <div className={styles['section-header']}>
+            <h2 className={styles['section-title']}>Collaborations & Partnerships</h2>
+            <p className={styles['section-subtitle']}>Institutions we work with globally</p>
+          </div>
           <div className={styles['partnerships-grid']}>
             {dummyPartners.map(partner => (
               <div key={partner.id} className={styles['partner-card']}>
@@ -306,16 +447,13 @@ const ResearchPage: React.FC = () => {
                       </div>
                     ))}
                   </div>
-                  <a href={partner.link} className={styles['partner-link']}>Learn More</a>
+                  <a href={partner.link} className={styles['partner-link']}>Visit Website</a>
                 </div>
               </div>
             ))}
           </div>
         </section>
-
       </main>
-
-     
     </div>
   );
 };

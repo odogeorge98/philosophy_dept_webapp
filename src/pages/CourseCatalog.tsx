@@ -23,6 +23,23 @@ const CourseCatalog: React.FC = () => {
     setExpandedCourse(expandedCourse === courseId ? null : courseId);
   };
 
+  // Handbooks for each program level
+  const handbooks = {
+    undergrad: '/handbooks/undergraduate_handbook.pdf',
+    masters: '/handbooks/masters_handbook.pdf',
+    phd: '/handbooks/phd_handbook.pdf'
+  };
+
+  // Function to trigger download
+  const downloadHandbook = () => {
+    const link = document.createElement('a');
+    link.href = handbooks[activeTab];
+    link.download = `${getDegreeTitle()} Handbook.pdf`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   const undergraduateCourses: Course[] = [
     {
       id: 'phl101',
@@ -202,12 +219,20 @@ const CourseCatalog: React.FC = () => {
           </button>
         </div>
 
-        {/* Degree header */}
+        {/* Degree header with download button */}
         <div className={styles['degree-header']}>
-          <h2>{getDegreeTitle()}</h2>
+          <div className={styles['degree-title-container']}>
+            <h2>{getDegreeTitle()}</h2>
+            <button className={styles['handbook-btn']} onClick={downloadHandbook}>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+              </svg>
+              Download Handbook
+            </button>
+          </div>
           <div className={styles.divider} />
         </div>
-
+          
         {/* Search */}
         <div className={styles['search-container1']}>
           <input type="text" placeholder="Search courses, lecturers, topics..." />
@@ -281,7 +306,7 @@ const CourseCatalog: React.FC = () => {
           </div>
           <div className={styles['association-content']}>
             <div className={styles['association-text']}>
-              <h3>Join Our Vibrant Community</h3>
+              <h3>Join Our Vibrant Student Association</h3>
               <p>
                 The Philosophy Student Association at the University of Calabar is dedicated to fostering
                 a lively academic and social environment for all philosophy students.

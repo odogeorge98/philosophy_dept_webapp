@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import styles from '../styles/Navbar.module.css';
-import logoImage from '../resources/logo.png'; // Make sure to replace this with the correct path to your logo image
+import logoImage from '../resources/UnicalLogo.png';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -36,6 +36,8 @@ const Navbar: React.FC = () => {
   useEffect(() => {
     setIsOpen(false);
     setActiveDropdown(null);
+    // Scroll to top when location changes
+    window.scrollTo(0, 0);
   }, [location]);
 
   const toggleDropdown = (name: string) => {
@@ -71,13 +73,21 @@ const Navbar: React.FC = () => {
     setIsOpen(false);
   };
 
+  // Function to handle regular navigation (scroll to top)
+  const handleRegularNavigation = (path: string) => {
+    navigate(path);
+    setIsOpen(false);
+    window.scrollTo(0, 0); // Scroll to top after navigation
+  };
+
   return (
     <nav className={`${styles.navbar} ${isScrolled ? styles.scrolled : ''}`} ref={navbarRef}>
       <div className={styles['navbar-container']}>
         <div className={`${styles.logo} ${isScrolled ? styles.scrolledLogo : ''}`}>
-          <Link to="/">
+          <Link to="/" onClick={() => window.scrollTo(0, 0)}>
             <img src={logoImage} alt="Philosophy Department Logo" className={styles['logo-image']} />
           </Link>
+          <h1>Philosophy Department</h1>
         </div>
 
         <div
@@ -90,8 +100,8 @@ const Navbar: React.FC = () => {
         </div>
 
         <ul className={`${styles['nav-links']} ${isOpen ? styles.active : ''}`}>
-          <li className={isActive('/AwardsPage')}>
-            <Link to="/AwardsPage#awards" onClick={() => setIsOpen(false)}>Awards</Link>
+          <li className={isActive('/')}>
+            <Link to="/" onClick={() => window.scrollTo(0, 0)}>Home</Link>
           </li>
 
           {/* About Us with dropdown */}
@@ -105,10 +115,10 @@ const Navbar: React.FC = () => {
               <span className={styles.dropdownIcon}>+</span>
             </div>
             <ul className={styles.dropdown}>
-              <li><Link to="/about" onClick={() => setIsOpen(false)}>Overview</Link></li>
-              <li><Link to="/about#mission" onClick={() => setIsOpen(false)}>Mission & Vision</Link></li>
-              <li><Link to="/about#history" onClick={() => setIsOpen(false)}>History</Link></li>
-              <li><Link to="/about#faculty" onClick={() => setIsOpen(false)}>Faculty Directory</Link></li>
+              <li><Link to="/about" onClick={() => handleRegularNavigation('/about')}>Overview</Link></li>
+              <li><Link to="/about#mission" onClick={() => handleRegularNavigation('/about')}>Vision & Mission Statement</Link></li>
+              <li><Link to="/about#history" onClick={() => handleRegularNavigation('/about')}>History</Link></li>
+              <li><Link to="/ResearchPage" onClick={() => handleRegularNavigation('/ResearchPage')}>Research</Link></li>
               <li>
                 <a onClick={() => navigateToAwardsSection('awards')}>
                   Awards & Recognition
@@ -117,6 +127,10 @@ const Navbar: React.FC = () => {
             </ul>
           </li>
 
+          <li className={isActive('/AwardsPage')}>
+            <Link to="/AwardsPage#awards" onClick={() => handleRegularNavigation('/AwardsPage')}>Awards</Link>
+          </li>
+         
           {/* Programs with dropdown */}
           <li
             className={`${styles['has-dropdown']} ${activeDropdown === 'programs' ? styles.active : ''}`}
@@ -128,7 +142,7 @@ const Navbar: React.FC = () => {
               <span className={styles.dropdownIcon}>+</span>
             </div>
             <ul className={styles.dropdown}>
-              <li><Link to="/programs" onClick={() => setIsOpen(false)}>All Programs</Link></li>
+              <li><Link to="/programs" onClick={() => handleRegularNavigation('/programs')}>All Programs</Link></li>
               <li><a onClick={() => scrollToSection('undergraduate')}>Undergraduate</a></li>
               <li><a onClick={() => scrollToSection('graduate')}>Graduate</a></li>
               <li><a onClick={() => scrollToSection('phd')}>Doctoral</a></li>
@@ -138,7 +152,7 @@ const Navbar: React.FC = () => {
           </li>
 
           <li className={isActive('/news')}>
-            <Link to="/news" onClick={() => setIsOpen(false)}>News</Link>
+            <Link to="/news" onClick={() => handleRegularNavigation('/news')}>News</Link>
           </li>
 
           {/* Events with dropdown */}
@@ -152,11 +166,11 @@ const Navbar: React.FC = () => {
               <span className={styles.dropdownIcon}>+</span>
             </div>
             <ul className={styles.dropdown}>
-              <li><Link to="/events" onClick={() => setIsOpen(false)}>All Events</Link></li>
-              <li><Link to="/events#lectures" onClick={() => setIsOpen(false)}>Guest Lectures</Link></li>
-              <li><Link to="/events#conferences" onClick={() => setIsOpen(false)}>Conferences</Link></li>
-              <li><Link to="/events#workshops" onClick={() => setIsOpen(false)}>Workshops</Link></li>
-              <li><Link to="/events#calendar" onClick={() => setIsOpen(false)}>Event Calendar</Link></li>
+              <li><Link to="/events" onClick={() => handleRegularNavigation('/events')}>All Events</Link></li>
+              <li><Link to="/events#lectures" onClick={() => handleRegularNavigation('/events')}>Research Fair</Link></li>
+              <li><Link to="/events#conferences" onClick={() => handleRegularNavigation('/events')}>Conferences</Link></li>
+              <li><Link to="/events#workshops" onClick={() => handleRegularNavigation('/events')}>Workshops</Link></li>
+              <li><Link to="/events#calendar" onClick={() => handleRegularNavigation('/events')}>Event Calendar</Link></li>
             </ul>
           </li>
 
@@ -171,14 +185,14 @@ const Navbar: React.FC = () => {
               <span className={styles.dropdownIcon}>+</span>
             </div>
             <ul className={styles.dropdown}>
-              <li><Link to="/CourseCatalog" onClick={() => setIsOpen(false)}>Course Catalog</Link></li>
-              <li><Link to="/CourseCatalog" onClick={() => setIsOpen(false)}>Student Association</Link></li>
-              <li><Link to="/CourseCatalog" onClick={() => setIsOpen(false)}>Faculty Resources</Link></li>
-              <li><Link to="/CourseCatalog" onClick={() => setIsOpen(false)}>Career Services</Link></li>
+              <li><Link to="/CourseCatalog" onClick={() => handleRegularNavigation('/CourseCatalog')}>Course Catalog</Link></li>
+              <li><Link to="/CourseCatalog" onClick={() => handleRegularNavigation('/CourseCatalog')}>Student Association</Link></li>
+              <li><Link to="/CourseCatalog" onClick={() => handleRegularNavigation('/CourseCatalog')}>Faculty Resources</Link></li>
+              <li><Link to="/CourseCatalog" onClick={() => handleRegularNavigation('/CourseCatalog')}>Learning Resource Center</Link></li>
             </ul>
           </li>
 
-          {/* Staff with dropdown (now including Research as direct items) */}
+          {/* Staff with dropdown */}
           <li
             className={`${styles['has-dropdown']} ${activeDropdown === 'staff' ? styles.active : ''}`}
             onMouseEnter={() => window.innerWidth > 992 && setActiveDropdown('staff')}
@@ -189,19 +203,20 @@ const Navbar: React.FC = () => {
               <span className={styles.dropdownIcon}>+</span>
             </div>
             <ul className={styles.dropdown}>
-              <li><Link to="/StaffProfile" onClick={() => setIsOpen(false)}>Staff Profiles</Link></li>
-              <li><Link to="/StaffDashboard" onClick={() => setIsOpen(false)}>Staff Dashboard</Link></li>
-              <li><Link to="/staff/login" onClick={() => setIsOpen(false)}>Staff Login</Link></li>
+               <li><Link to="/StaffList" onClick={() => handleRegularNavigation('/StaffList')}> Academic Staff</Link></li>
+              <li><Link to="/StaffProfile" onClick={() => handleRegularNavigation('/StaffProfile')}>Staff Profiles</Link></li>
+              {/* <li><Link to="/StaffDashboard" onClick={() => handleRegularNavigation('/StaffDashboard')}>Staff Dashboard</Link></li> */}
+              {/* <li><Link to="/staff/login" onClick={() => handleRegularNavigation('/staff/login')}>Staff Login</Link></li> */}
 
               {/* Research items directly under Staff */}
-              <li><Link to="/research#publications" onClick={() => setIsOpen(false)}>Publications</Link></li>
-              <li><Link to="/AdminPage" onClick={() => setIsOpen(false)}>Admin</Link></li>
-              <li><Link to="/research#grants" onClick={() => setIsOpen(false)}>Grants & Funding</Link></li>
+              <li><Link to="/research#publications" onClick={() => handleRegularNavigation('/research')}>Publications</Link></li>
+              <li><Link to="/AdminPage" onClick={() => handleRegularNavigation('/AdminPage')}>Admin</Link></li>
+              <li><Link to="/research#grants" onClick={() => handleRegularNavigation('/research')}>Grants & Funding</Link></li>
             </ul>
           </li>
 
           <li className={isActive('/contact')}>
-            <Link to="/contact" onClick={() => setIsOpen(false)}>Contact</Link>
+            <Link to="/contact" onClick={() => handleRegularNavigation('/contact')}>Contact</Link>
           </li>
         </ul>
       </div>

@@ -212,6 +212,13 @@ const EventsPage: React.FC = () => {
 
       <div className={styles['philo-events-content']}>
         <div className={styles['philo-events-tabs']}>
+
+          <button
+            className={`${styles['philo-tab']} ${activeTab === 'fairs' ? styles['philo-active'] : ''}`}
+            onClick={() => setActiveTab('fairs')}
+          >
+            Reference Fairs
+          </button>
           <button
             className={`${styles['philo-tab']} ${activeTab === 'conferences' ? styles['philo-active'] : ''}`}
             onClick={() => setActiveTab('conferences')}
@@ -224,12 +231,10 @@ const EventsPage: React.FC = () => {
           >
             Workshops
           </button>
-          <button
-            className={`${styles['philo-tab']} ${activeTab === 'fairs' ? styles['philo-active'] : ''}`}
-            onClick={() => setActiveTab('fairs')}
-          >
-            Reference Fairs
-          </button>
+          
+
+
+
           <button
             className={`${styles['philo-tab']} ${activeTab === 'announcements' ? styles['philo-active'] : ''}`}
             onClick={() => setActiveTab('announcements')}

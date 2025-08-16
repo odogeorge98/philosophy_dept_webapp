@@ -9,6 +9,7 @@ import twitterIcon from '../resources/twitter.png';
 import instagramIcon from '../resources/instagram.png';
 import linkedinIcon from '../resources/linkedin.png';
 import youtubeIcon from '../resources/youtube.png';
+import ZoeSprout from '../resources/ZoeSprout.png'; 
 
 const socialMedia = [
   { href: '#', src: facebookIcon, alt: 'Facebook' },
@@ -146,10 +147,9 @@ const Footer: React.FC = () => {
           &copy; 2025 Department of Philosophy, University of Calabar. All Rights Reserved.
         </div>
         <div className={styles['footer-nav']}>
-          <Link to="/privacy-policy">Privacy Policy</Link>
-          <Link to="/terms-of-use">Terms of Use</Link>
-          <Link to="/accessibility">Accessibility</Link>
-          <Link to="/sitemap">Sitemap</Link>
+          <img src={ZoeSprout} alt='logo' className={styles['social-icon']} />
+          <Link to="/privacy-policy">Powered By Zoe-Sprout International</Link>
+          
         </div>
       </div>
 

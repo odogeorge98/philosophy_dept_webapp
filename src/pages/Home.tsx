@@ -44,7 +44,7 @@ interface Feature {
 }
 
 const features: Feature[] = [
-  { icon: whyIcon, title: 'Why study at Unical?', description: '"Shape Your Future with Us" Study at a university renowned for academic excellence, cultural diversity, and an innovative learning environment.' },
+  { icon: whyIcon, title: 'Why study at Philosophy?', description: '"Shape Your Future with Us" Study at a university renowned for academic excellence, cultural diversity, and an innovative learning environment.' },
   { icon: globeIcon, title: 'Global Collaborations', description: '"Collaborate with world-renowned institutions and enjoy access to international learning and research opportunities."' },
   { icon: gradIcon, title: 'Graduate Admissions', description: '"Unlock your potential with advanced degrees tailored to meet global standards and your career aspirations."' },
   { icon: bookIcon, title: 'Scholarships & fees', description: '"Benefit from affordable tuition and a wide range of scholarships designed to support your academic journey."' },
@@ -70,89 +70,52 @@ const leaders: Leader[] = [
 
 type HeroSlide = { image: string; title: string; buttonText: string };
 
-// Pie chart component
+// Pie chart component (unchanged)
 const PieChart: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  
-  // Department statistics data
-  const stats = {
-    undergraduates: 1420,
-    phd: 286,
-    professors: 74
-  };
-  
+  const stats = { undergraduates: 1420, phd: 286, professors: 74 };
   const total = stats.undergraduates + stats.phd + stats.professors;
-  
-  // Calculate percentages
   const percentages = {
     undergraduates: Math.round((stats.undergraduates / total) * 100),
     phd: Math.round((stats.phd / total) * 100),
     professors: Math.round((stats.professors / total) * 100)
   };
-  
-  // Color scheme
-  const colors = {
-    undergraduates: '#4e79a7',
-    phd: '#f28e2c',
-    professors: '#e15759'
-  };
+  const colors = { undergraduates: '#4e79a7', phd: '#f28e2c', professors: '#e15759' };
 
-  // Draw the pie chart
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    
     const centerX = canvas.width / 2;
     const centerY = canvas.height / 2;
     const radius = Math.min(centerX, centerY) - 10;
-    
-    // Clear canvas
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    
-    // Draw pie slices
+
     let startAngle = 0;
-    
-    // Undergraduates slice
-    const undergradAngle = (percentages.undergraduates / 100) * Math.PI * 2;
-    ctx.beginPath();
-    ctx.moveTo(centerX, centerY);
-    ctx.arc(centerX, centerY, radius, startAngle, startAngle + undergradAngle);
-    ctx.closePath();
-    ctx.fillStyle = colors.undergraduates;
-    ctx.fill();
-    startAngle += undergradAngle;
-    
-    // PhD slice
-    const phdAngle = (percentages.phd / 100) * Math.PI * 2;
-    ctx.beginPath();
-    ctx.moveTo(centerX, centerY);
-    ctx.arc(centerX, centerY, radius, startAngle, startAngle + phdAngle);
-    ctx.closePath();
-    ctx.fillStyle = colors.phd;
-    ctx.fill();
-    startAngle += phdAngle;
-    
-    // Professors slice
-    const profAngle = (percentages.professors / 100) * Math.PI * 2;
-    ctx.beginPath();
-    ctx.moveTo(centerX, centerY);
-    ctx.arc(centerX, centerY, radius, startAngle, startAngle + profAngle);
-    ctx.closePath();
-    ctx.fillStyle = colors.professors;
-    ctx.fill();
-    
-    // Draw center hole for donut effect
+    const drawSlice = (percent: number, color: string) => {
+      const angle = (percent / 100) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(centerX, centerY);
+      ctx.arc(centerX, centerY, radius, startAngle, startAngle + angle);
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+      startAngle += angle;
+    };
+
+    drawSlice(percentages.undergraduates, colors.undergraduates);
+    drawSlice(percentages.phd, colors.phd);
+    drawSlice(percentages.professors, colors.professors);
+
+    // center hole
     ctx.beginPath();
     ctx.moveTo(centerX, centerY);
     ctx.arc(centerX, centerY, radius * 0.5, 0, Math.PI * 2);
     ctx.closePath();
     ctx.fillStyle = 'white';
     ctx.fill();
-    
-    // Draw center text
+
     ctx.fillStyle = '#2c3e50';
     ctx.font = 'bold 16px "Segoe UI", sans-serif';
     ctx.textAlign = 'center';
@@ -168,12 +131,12 @@ const PieChart: React.FC = () => {
         <h2 className={styles['chart-title']}>Department Composition</h2>
         <p className={styles['chart-subtitle']}>Academic Year 2025/2026</p>
       </div>
-      
+
       <div className={styles['chart-content']}>
         <div className={styles['chart-canvas']}>
           <canvas ref={canvasRef} width={300} height={300} />
         </div>
-        
+
         <div className={styles['chart-legend']}>
           <div className={styles['legend-item']}>
             <div className={styles['legend-color']} style={{ backgroundColor: colors.undergraduates }}></div>
@@ -185,7 +148,7 @@ const PieChart: React.FC = () => {
               </div>
             </div>
           </div>
-          
+
           <div className={styles['legend-item']}>
             <div className={styles['legend-color']} style={{ backgroundColor: colors.phd }}></div>
             <div className={styles['legend-info']}>
@@ -196,7 +159,7 @@ const PieChart: React.FC = () => {
               </div>
             </div>
           </div>
-          
+
           <div className={styles['legend-item']}>
             <div className={styles['legend-color']} style={{ backgroundColor: colors.professors }}></div>
             <div className={styles['legend-info']}>
@@ -209,7 +172,7 @@ const PieChart: React.FC = () => {
           </div>
         </div>
       </div>
-      
+
       <div className={styles['chart-insight']}>
         <div className={styles['insight-card']}>
           <h3>Student-to-Professor Ratio</h3>
@@ -245,7 +208,14 @@ const HomePage: React.FC = () => {
           <div
             key={i}
             className={`${styles.slide} ${i === currentSlide ? styles.active : ''}`}
-            style={{ '--bg': `url(${slide.image})` } as React.CSSProperties}
+            // <-- Robust inline background style so it works in production builds
+            style={{
+              backgroundImage: `url(${slide.image})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat',
+              // If your CSS uses opacity/transform for .active, those remain unchanged.
+            } as React.CSSProperties}
           >
             <div className={styles.overlay} />
             <div className={styles.content}>
@@ -273,6 +243,33 @@ const HomePage: React.FC = () => {
           </div>
         </section>
 
+        <section className={styles.hodStatementSection}>
+          <div className={styles.hodContainer}>
+            <div className={styles.hodImageContainer}>
+              <img src={VCImage} alt="Head of Department" className={styles.hodImage} />
+              <div className={styles.hodInfo}>
+                <h3 className={styles.hodName}>Prof. Anya Nkachi</h3>
+                <p className={styles.hodTitle}>Head of Philosophy Department</p>
+              </div>
+            </div>
+            <div className={styles.statementContainer}>
+              <div className={styles.quoteMark}>“</div>
+              <blockquote className={styles.statementText}>
+                Philosophy is not just an academic discipline; it's a way of engaging with the world. 
+                In our department, we cultivate thinkers who question assumptions, challenge conventions, 
+                and develop nuanced perspectives on life's most profound questions. Our diverse community 
+                of scholars explores the rich tapestry of human thought while addressing contemporary global 
+                challenges. We pride ourselves on creating an environment where rigorous analysis meets 
+                compassionate understanding.
+              </blockquote>
+              <div className={styles.signature}>
+                <span className={styles.signatureLine}></span>
+                <span className={styles.signatureName}>Prof. Anya Nkachi</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className={styles['research-highlights']}>
           <div className={styles['rh-container']}>
             <h2 className={styles.head}>Research Highlights</h2>
@@ -289,10 +286,19 @@ const HomePage: React.FC = () => {
                 </div>
               ))}
             </div>
+
+            <div className={styles['view-more-container']}>
+              <button className={styles['view-more-btn']}>
+                View More Researches
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="M12 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
           </div>
         </section>
 
-        {/* Department Statistics Pie Chart - Placed lower on the page */}
         <section className={styles['department-stats']}>
           <PieChart />
         </section>
@@ -337,7 +343,6 @@ const HomePage: React.FC = () => {
               <p className={styles['section-subtitle']}>Stay updated with the latest happenings in our department</p>
             </div>
             <div className={styles['content-grid']}>
-              {/* Events Column */}
               <div className={styles['events-column']}>
                 <h3 className={styles['column-title']}>Upcoming Events</h3>
                <div className={styles['event-card']}>
@@ -417,7 +422,6 @@ const HomePage: React.FC = () => {
                 </div>
               </div>
 
-              {/* News Column */}
               <div className={styles['news-column']}>
                 <h3 className={styles['column-title']}>Department News</h3>
 

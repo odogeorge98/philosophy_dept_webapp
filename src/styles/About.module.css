@@ -1210,3 +1210,454 @@
     padding: 1rem;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+/* Add to HomePage.module.css */
+/* HOD Statement Section */
+.hodStatementSection {
+  background: linear-gradient(135deg, #f9f6ef 0%, #f0e6d8 100%);
+  padding: 5rem 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hodContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hodImageContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hodImage {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 8px solid white;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  position: relative;
+  z-index: 2;
+}
+
+.hodInfo {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 1;
+  max-width: 320px;
+}
+
+.hodName {
+  font-size: 1.6rem;
+  color: #2c3e50;
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+}
+
+.hodTitle {
+  color: #b21237;
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.statementContainer {
+  flex: 1.5;
+  position: relative;
+  padding: 2.5rem;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+}
+
+.quoteMark {
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  font-size: 8rem;
+  color: #b21237;
+  opacity: 0.15;
+  font-family: Georgia, serif;
+  line-height: 1;
+  z-index: 0;
+}
+
+.statementText {
+  font-size: 1.3rem;
+  line-height: 1.7;
+  color: #2c3e50;
+  margin: 0 0 2rem;
+  position: relative;
+  z-index: 1;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.signature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-top: 2rem;
+}
+
+.signatureLine {
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #b21237);
+  margin-bottom: 0.5rem;
+}
+
+.signatureName {
+  font-size: 1.2rem;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.readBioButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(90deg, #b21237, #8e0e2a);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 35px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 2rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(178, 18, 55, 0.3);
+}
+
+.readBioButton:hover {
+  background: linear-gradient(90deg, #8e0e2a, #b21237);
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(178, 18, 55, 0.4);
+}
+
+.readBioButton svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .hodContainer {
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+  
+  .statementText {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hodStatementSection {
+    padding: 3rem 1rem;
+  }
+  
+  .hodImage {
+    width: 220px;
+    height: 220px;
+  }
+  
+  .statementContainer {
+    padding: 1.8rem;
+  }
+  
+  .quoteMark {
+    font-size: 6rem;
+    left: 15px;
+    top: -5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hodInfo {
+    padding: 1rem;
+  }
+  
+  .hodName {
+    font-size: 1.4rem;
+  }
+  
+  .statementText {
+    font-size: 1.1rem;
+  }
+  
+  .readBioButton {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+}
+
+
+
+
+
+
+
+.alumni-section {
+  background: linear-gradient(135deg, #f8f9fa 0%, #eef2f6 100%);
+  padding: 6rem 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.alumni-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.alumni-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.alumni-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  position: relative;
+  display: inline-block;
+  letter-spacing: -0.5px;
+}
+
+.alumni-title::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 5px;
+  background: linear-gradient(90deg, #b21237, #be9e51);
+  border-radius: 3px;
+}
+
+.alumni-subtitle {
+  font-size: 1.2rem;
+  color: #5a5a5a;
+  max-width: 700px;
+  margin: 1.5rem auto 0;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+.alumni-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+
+.alumni-card {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  transform: translateY(0);
+  position: relative;
+  z-index: 1;
+}
+
+.alumni-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(178, 18, 55, 0.03) 0%, rgba(190, 158, 81, 0.03) 100%);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.alumni-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.alumni-card:hover::before {
+  opacity: 1;
+}
+
+.alumni-img-container {
+  position: relative;
+  padding: 2rem 2rem 0;
+  display: flex;
+  justify-content: center;
+}
+
+.alumni-photo {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: #f9f6ef;
+  border: 5px solid white;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  z-index: 2;
+}
+
+.alumni-card:hover .alumni-photo {
+  transform: scale(1.05);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  border-color: #f0e6d8;
+}
+
+.alumni-year {
+  position: absolute;
+  bottom: -18px;
+  background: linear-gradient(90deg, #b21237, #8e0e2a);
+  color: white;
+  padding: 6px 18px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 5px 15px rgba(178, 18, 55, 0.3);
+  z-index: 10;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.alumni-details {
+  padding: 3rem 2rem 2rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.alumni-name {
+  font-size: 1.5rem;
+  color: #2c3e50;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+.alumni-card:hover .alumni-name {
+  color: #b21237;
+}
+
+.alumni-position {
+  color: #5a5a5a;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.alumni-position::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 3px;
+  background: #be9e51;
+  border-radius: 2px;
+}
+
+.achievement-badge {
+  background: rgba(190, 158, 81, 0.1);
+  border-radius: 30px;
+  padding: 0.8rem 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: auto;
+  transition: all 0.3s ease;
+}
+
+.alumni-card:hover .achievement-badge {
+  background: rgba(178, 18, 55, 0.1);
+}
+
+.achievement-badge svg {
+  width: 20px;
+  height: 20px;
+  fill: #be9e51;
+  flex-shrink: 0;
+}
+
+.alumni-card:hover .achievement-badge svg {
+  fill: #b21237;
+}
+
+.achievement-badge span {
+  font-size: 0.95rem;
+  color: #2c3e50;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Responsive design */
+@media (max-width: 992px) {
+  .alumni-grid {
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .alumni-section {
+    padding: 4rem 1rem;
+  }
+  
+  .alumni-title {
+    font-size: 2.3rem;
+  }
+  
+  .alumni-card {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .alumni-title {
+    font-size: 2rem;
+  }
+  
+  .alumni-img-container {
+    padding: 1.5rem 1.5rem 0;
+  }
+  
+  .alumni-details {
+    padding: 2.5rem 1.5rem 1.5rem;
+  }
+}

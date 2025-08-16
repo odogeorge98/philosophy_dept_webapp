@@ -13,6 +13,7 @@ import EventsPage from './pages/EventsPage';
 import ResearchPage from './pages/ResearchPage';
 import AwardsPage from './pages/AwardsPage';
 import AdminPage from './pages/AdminPage';
+import StaffList from './pages/StaffList'
 
 function App() {
   return (
@@ -30,9 +31,10 @@ function App() {
               <Route path="/StaffProfile" element={<StaffProfile/>} />
             <Route path="/StaffDashboard" element={<StaffDashboard />} />
             <Route path="/events" element={<EventsPage />} />
-            <Route path="/research" element={<ResearchPage />} /> 
+            <Route path="/ResearchPage" element={<ResearchPage />} /> 
             <Route path="/AwardsPage" element={<AwardsPage />} /> 
             <Route path="/AdminPage" element={<AdminPage />} />
+            <Route path="/StaffList" element={<StaffList />} />
           </Routes>
         </main>
         <Footer />

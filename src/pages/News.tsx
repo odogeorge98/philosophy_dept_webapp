@@ -105,9 +105,11 @@ const News: React.FC = () => {
 
   return (
     <div className={styles['news-page']}>
-      {/* Header */}
+      {/* Header */}<br/>
+            <br/>
       <header className={styles['news-header']}>
         <div className={styles['header-overlay']}>
+          
           <div className={styles['header-content']}>
             <h1 className={styles['news-title']}>
               University of Calabar Philosophy Department: Shaping Thought, Inspiring Action

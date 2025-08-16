@@ -689,6 +689,101 @@
   padding-top: 15px;
 }
 
+/* DIRECTORY MANAGEMENT STYLES */
+.directorySection {
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 30px;
+}
+
+.directorySection:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.directoryHeader {
+  margin-bottom: 20px;
+}
+
+.directoryHeader h2 {
+  margin: 0 0 10px;
+  color: var(--primary-color);
+  font-size: 1.5rem;
+}
+
+.directoryHeader p {
+  margin: 0;
+  color: var(--text-light);
+}
+
+.filePreview {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: rgba(142, 28, 28, 0.05);
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.filePreview i {
+  font-size: 2.5rem;
+  color: var(--primary-color);
+}
+
+.filePreview div p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.filePreview div small {
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+.uploadStatus {
+  margin-top: 15px;
+  padding: 10px 15px;
+  background: rgba(23, 162, 184, 0.1);
+  border-radius: 8px;
+  color: var(--info-color);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.helpText {
+  margin: 8px 0 0;
+  color: var(--text-light);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.instructionsBox {
+  background: rgba(142, 28, 28, 0.05);
+  border-left: 4px solid var(--primary-color);
+  padding: 20px;
+  border-radius: 0 8px 8px 0;
+  margin-top: 30px;
+}
+
+.instructionsBox h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: var(--primary-color);
+}
+
+.instructionsBox ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.instructionsBox li {
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
 /* Responsive Design */
 @media (max-width: 992px) {
   .dashboardContainer {

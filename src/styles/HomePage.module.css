@@ -1126,3 +1126,266 @@ body, html {
     padding: 1rem;
   }
 }
+
+
+
+
+/* HOD Statement Section */
+.hodStatementSection {
+  background: linear-gradient(135deg, #f9f6ef 0%, #f0e6d8 100%);
+  padding: 5rem 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hodContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hodImageContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hodImage {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 8px solid white;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  position: relative;
+  z-index: 2;
+}
+
+.hodInfo {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 1;
+  max-width: 320px;
+}
+
+.hodName {
+  font-size: 1.6rem;
+  color: #2c3e50;
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+}
+
+.hodTitle {
+  color: #b21237;
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.statementContainer {
+  flex: 1.5;
+  position: relative;
+  padding: 2.5rem;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+}
+
+.quoteMark {
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  font-size: 8rem;
+  color: #b21237;
+  opacity: 0.15;
+  font-family: Georgia, serif;
+  line-height: 1;
+  z-index: 0;
+}
+
+.statementText {
+  font-size: 1.3rem;
+  line-height: 1.7;
+  color: #2c3e50;
+  margin: 0 0 2rem;
+  position: relative;
+  z-index: 1;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.signature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-top: 2rem;
+}
+
+.signatureLine {
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #b21237);
+  margin-bottom: 0.5rem;
+}
+
+.signatureName {
+  font-size: 1.2rem;
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+.readBioButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(90deg, #b21237, #8e0e2a);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 35px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 2rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(178, 18, 55, 0.3);
+}
+
+.readBioButton:hover {
+  background: linear-gradient(90deg, #8e0e2a, #b21237);
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(178, 18, 55, 0.4);
+}
+
+.readBioButton svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .hodContainer {
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+  
+  .statementText {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hodStatementSection {
+    padding: 3rem 1rem;
+  }
+  
+  .hodImage {
+    width: 220px;
+    height: 220px;
+  }
+  
+  .statementContainer {
+    padding: 1.8rem;
+  }
+  
+  .quoteMark {
+    font-size: 6rem;
+    left: 15px;
+    top: -5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hodInfo {
+    padding: 1rem;
+  }
+  
+  .hodName {
+    font-size: 1.4rem;
+  }
+  
+  .statementText {
+    font-size: 1.1rem;
+  }
+  
+  .readBioButton {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+}
+
+
+/* View More Button Styles */
+.view-more-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+  padding: 1rem;
+}
+
+.view-more-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(90deg, #b21237, #8e0e2a);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 35px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(178, 18, 55, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.view-more-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: 0.5s;
+}
+
+.view-more-btn:hover {
+  background: linear-gradient(90deg, #8e0e2a, #b21237);
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(178, 18, 55, 0.4);
+}
+
+.view-more-btn:hover::before {
+  left: 100%;
+}
+
+.view-more-btn svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+}
+
+.view-more-btn:hover svg {
+  transform: translateX(5px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .view-more-btn {
+    padding: 10px 25px;
+    font-size: 1rem;
+  }
+}

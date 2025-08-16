@@ -5,6 +5,52 @@ import homeStyles from '../styles/HomePage.module.css';
 import VCImage from '../resources/OIP.jpg';
 import heroImage from '../resources/hero.png';
 
+
+
+interface Alumni {
+  id: number;
+  name: string;
+  graduationYear: number;
+  currentPosition: string;
+  achievement: string;
+  imageUrl: string;
+}
+
+const alumniData: Alumni[] = [
+  {
+    id: 1,
+    name: "Dr. Ngozi Adichie",
+    graduationYear: 1998,
+    currentPosition: "Chief Ethics Officer, UN",
+    achievement: "Pioneered ethical frameworks for AI governance",
+    imageUrl: VCImage,
+  },
+  {
+    id: 2,
+    name: "Prof. Kwame Mensah",
+    graduationYear: 1987,
+    currentPosition: "Professor of African Philosophy",
+    achievement: "Author of 'Ubuntu and Modern Ethics'",
+    imageUrl: VCImage,
+  },
+  {
+    id: 3,
+    name: "Chinwe Okafor",
+    graduationYear: 2005,
+    currentPosition: "Supreme Court Justice",
+    achievement: "Youngest appointee to Nigeria's Supreme Court",
+    imageUrl: VCImage,
+  },
+  {
+    id: 4,
+    name: "Dr. Tunde Adebayo",
+    graduationYear: 2010,
+    currentPosition: "Tech Entrepreneur",
+    achievement: "Founded Africa's first ethical AI startup",
+    imageUrl: VCImage,
+  },
+];
+
 // Pie chart component
 const PieChart: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -240,10 +286,25 @@ const About: React.FC = () => (
         <div className={aboutStyles['mission-content']}>
           <div className={aboutStyles['mission-text']}>
             <div className={aboutStyles['section-header']}>
-              <h2 className={aboutStyles['section-title']}>Our Mission & Vision</h2>
+              <h2 className={aboutStyles['section-title']}>Vision & Mission Statement</h2>
               <div className={aboutStyles.divider} />
             </div>
             <div className={aboutStyles['mission-cards']}>
+              <div className={aboutStyles['mission-card']}>
+                <div className={aboutStyles['card-icon']}>
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+                  </svg>
+                </div>
+                <div className={aboutStyles['card-content']}>
+                  <h3>Our Vision</h3>
+                  <p>
+                           Our vision is to be a leading center for philosophical inquiry in Africa, known for our innovative 
+                    research and commitment to addressing contemporary challenges through philosophical frameworks.
+
+                  </p>
+                </div>
+              </div>
               <div className={aboutStyles['mission-card']}>
                 <div className={aboutStyles['card-icon']}>
                   <svg viewBox="0 0 24 24">
@@ -257,20 +318,6 @@ const About: React.FC = () => (
                     critical thinking and fostering deep engagement with the fundamental questions of human existence. 
                     We strive to create an environment where students develop the analytical skills to examine 
                     complex issues from multiple perspectives.
-                  </p>
-                </div>
-              </div>
-              <div className={aboutStyles['mission-card']}>
-                <div className={aboutStyles['card-icon']}>
-                  <svg viewBox="0 0 24 24">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
-                  </svg>
-                </div>
-                <div className={aboutStyles['card-content']}>
-                  <h3>Our Vision</h3>
-                  <p>
-                    Our vision is to be a leading center for philosophical inquiry in Africa, known for our innovative 
-                    research and commitment to addressing contemporary challenges through philosophical frameworks.
                   </p>
                 </div>
               </div>
@@ -291,6 +338,83 @@ const About: React.FC = () => (
         </div>
       </div>
     </section>
+
+
+
+
+
+
+<section className={aboutStyles.hodStatementSection}>
+  <div className={aboutStyles.hodContainer}>
+    <div className={aboutStyles.hodImageContainer}>
+      <img src={VCImage} alt="Head of Department" className={aboutStyles.hodImage} />
+      <div className={aboutStyles.hodInfo}>
+        <h3 className={aboutStyles.hodName}>Prof. Anya Nkachi</h3>
+        <p className={aboutStyles.hodTitle}>Head of Philosophy Department</p>
+      </div>
+    </div>
+    <div className={aboutStyles.statementContainer}>
+      <div className={aboutStyles.quoteMark}>“</div>
+      <blockquote className={aboutStyles.statementText}>
+        Philosophy is not just an academic discipline; it's a way of engaging with the world. 
+        In our department, we cultivate thinkers who question assumptions, challenge conventions, 
+        and develop nuanced perspectives on life's most profound questions. Our diverse community 
+        of scholars explores the rich tapestry of human thought while addressing contemporary global 
+        challenges. We pride ourselves on creating an environment where rigorous analysis meets 
+        compassionate understanding.
+      </blockquote>
+      <div className={aboutStyles.signature}>
+        <span className={aboutStyles.signatureLine}></span>
+        <span className={aboutStyles.signatureName}>Prof. Anya Nkachi</span>
+      </div>
+      <button className={aboutStyles.readBioButton}>
+        Read Full Bio
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M5 12h14" />
+          <path d="M12 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+
+
+
+{/* Values Section */}
+    <section className={aboutStyles['values-section']}>
+      <div className={`${aboutStyles.container} ${homeStyles.container}`}>
+        <h2>Our Core Values</h2>
+        <div className={aboutStyles.divider} />
+        <div className={aboutStyles['values-grid']}>
+          <div className={aboutStyles['value-card']}>
+            <div className={aboutStyles['value-icon']}><i className="fas fa-brain" /></div>
+            <h3>Critical Thinking</h3>
+            <p>We cultivate rigorous analytical skills and encourage questioning assumptions.</p>
+          </div>
+          <div className={aboutStyles['value-card']}>
+            <div className={aboutStyles['value-icon']}><i className="fas fa-hands-helping" /></div>
+            <h3>Ethical Engagement</h3>
+            <p>We promote moral reasoning and its application to contemporary issues.</p>
+          </div>
+          <div className={aboutStyles['value-card']}>
+            <div className={aboutStyles['value-icon']}><i className="fas fa-globe-africa" /></div>
+            <h3>Cultural Diversity</h3>
+            <p>We embrace philosophical traditions from around the world, especially African perspectives.</p>
+          </div>
+          <div className={aboutStyles['value-card']}>
+            <div className={aboutStyles['value-icon']}><i className="fas fa-lightbulb" /></div>
+            <h3>Intellectual Curiosity</h3>
+            <p>We foster a lifelong passion for learning and exploring fundamental questions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
 
     {/* History Section */}
     <section className={aboutStyles['history-section']}>
@@ -337,41 +461,12 @@ const About: React.FC = () => (
       </div>
     </section>
 
-    {/* Values Section */}
-    <section className={aboutStyles['values-section']}>
-      <div className={`${aboutStyles.container} ${homeStyles.container}`}>
-        <h2>Our Core Values</h2>
-        <div className={aboutStyles.divider} />
-        <div className={aboutStyles['values-grid']}>
-          <div className={aboutStyles['value-card']}>
-            <div className={aboutStyles['value-icon']}><i className="fas fa-brain" /></div>
-            <h3>Critical Thinking</h3>
-            <p>We cultivate rigorous analytical skills and encourage questioning assumptions.</p>
-          </div>
-          <div className={aboutStyles['value-card']}>
-            <div className={aboutStyles['value-icon']}><i className="fas fa-hands-helping" /></div>
-            <h3>Ethical Engagement</h3>
-            <p>We promote moral reasoning and its application to contemporary issues.</p>
-          </div>
-          <div className={aboutStyles['value-card']}>
-            <div className={aboutStyles['value-icon']}><i className="fas fa-globe-africa" /></div>
-            <h3>Cultural Diversity</h3>
-            <p>We embrace philosophical traditions from around the world, especially African perspectives.</p>
-          </div>
-          <div className={aboutStyles['value-card']}>
-            <div className={aboutStyles['value-icon']}><i className="fas fa-lightbulb" /></div>
-            <h3>Intellectual Curiosity</h3>
-            <p>We foster a lifelong passion for learning and exploring fundamental questions.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    
     {/* Academic Leaders */}
     <section className={aboutStyles['academic-leaders']}>
       <div className={`${aboutStyles['leadership-container']} ${homeStyles.container}`}>
         <div className={aboutStyles['leadership-header']}>
-          <h2 className={aboutStyles['leadership-title']}>Academic Leadership</h2>
+          <h2 className={aboutStyles['leadership-title']}>Past Head of Department</h2>
           <div className={aboutStyles['title-divider']} />
           <p className={aboutStyles['leadership-subtitle']}>
             Meet our distinguished academic leaders guiding the Philosophy Department
@@ -416,6 +511,175 @@ const About: React.FC = () => (
       </div>
     </section>
 
+
+
+
+
+
+
+ {/* Academic Leaders */}
+    <section className={aboutStyles['academic-leaders']}>
+      <div className={`${aboutStyles['leadership-container']} ${homeStyles.container}`}>
+        <div className={aboutStyles['leadership-header']}>
+          <h2 className={aboutStyles['leadership-title']}>University Leadership</h2>
+          <div className={aboutStyles['title-divider']} />
+          <p className={aboutStyles['leadership-subtitle']}>
+            Meet our distinguished academic leaders guiding the University Of Calabar
+          </p>
+        </div>
+        <div className={aboutStyles['leaders-grid']}>
+          {leaders.map((leader) => (
+            <div className={aboutStyles['leader-profile']} key={leader.id}>
+              <div className={aboutStyles['leader-img-container']}>
+                <img
+                  src={leader.imageUrl}
+                  alt={leader.name}
+                  className={aboutStyles['leader-photo']}
+                />
+                <span className={aboutStyles['leader-department']}>
+                  {leader.department}
+                </span>
+              </div>
+              <div className={aboutStyles['leader-details']}>
+                <h3 className={aboutStyles['leader-name']}>{leader.name}</h3>
+                <p className={aboutStyles['leader-position']}>{leader.title}</p>
+                <p className={aboutStyles['leader-bio']}>{leader.bio}</p>
+                <button className={aboutStyles['contact-button']}>
+                  Contact
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+
+ {/* Academic Leaders */}
+    <section className={aboutStyles['academic-leaders']}>
+      <div className={`${aboutStyles['leadership-container']} ${homeStyles.container}`}>
+        <div className={aboutStyles['leadership-header']}>
+          <h2 className={aboutStyles['leadership-title']}>Faculty Leadership</h2>
+          <div className={aboutStyles['title-divider']} />
+          <p className={aboutStyles['leadership-subtitle']}>
+            Meet our distinguished academic leaders guiding the University Of Calabar
+          </p>
+        </div>
+        <div className={aboutStyles['leaders-grid']}>
+          {leaders.map((leader) => (
+            <div className={aboutStyles['leader-profile']} key={leader.id}>
+              <div className={aboutStyles['leader-img-container']}>
+                <img
+                  src={leader.imageUrl}
+                  alt={leader.name}
+                  className={aboutStyles['leader-photo']}
+                />
+                <span className={aboutStyles['leader-department']}>
+                  {leader.department}
+                </span>
+              </div>
+              <div className={aboutStyles['leader-details']}>
+                <h3 className={aboutStyles['leader-name']}>{leader.name}</h3>
+                <p className={aboutStyles['leader-position']}>{leader.title}</p>
+                <p className={aboutStyles['leader-bio']}>{leader.bio}</p>
+                <button className={aboutStyles['contact-button']}>
+                  Contact
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+
+
+
+ {/* Academic Leaders */}
+    <section className={aboutStyles['academic-leaders']}>
+      <div className={`${aboutStyles['leadership-container']} ${homeStyles.container}`}>
+        <div className={aboutStyles['leadership-header']}>
+          <h2 className={aboutStyles['leadership-title']}>Departmental Leadership</h2>
+          <div className={aboutStyles['title-divider']} />
+          <p className={aboutStyles['leadership-subtitle']}>
+            Meet our distinguished academic leaders guiding the University Of Calabar
+          </p>
+        </div>
+        <div className={aboutStyles['leaders-grid']}>
+          {leaders.map((leader) => (
+            <div className={aboutStyles['leader-profile']} key={leader.id}>
+              <div className={aboutStyles['leader-img-container']}>
+                <img
+                  src={leader.imageUrl}
+                  alt={leader.name}
+                  className={aboutStyles['leader-photo']}
+                />
+                <span className={aboutStyles['leader-department']}>
+                  {leader.department}
+                </span>
+              </div>
+              <div className={aboutStyles['leader-details']}>
+                <h3 className={aboutStyles['leader-name']}>{leader.name}</h3>
+                <p className={aboutStyles['leader-position']}>{leader.title}</p>
+                <p className={aboutStyles['leader-bio']}>{leader.bio}</p>
+                <button className={aboutStyles['contact-button']}>
+                  Contact
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
     {/* Department Statistics Pie Chart - Placed lower on the page */}
     <section className={aboutStyles['department-stats']}>
       <PieChart />
@@ -454,6 +718,49 @@ const About: React.FC = () => (
         </div>
       </div>
     </section>
+
+    {/* Notable Alumni Section */}
+    <section className={aboutStyles['alumni-section']}>
+      <div className={`${aboutStyles['alumni-container']} ${homeStyles.container}`}>
+        <div className={aboutStyles['alumni-header']}>
+          <h2 className={aboutStyles['alumni-title']}>Notable Alumni</h2>
+          <div className={aboutStyles['title-divider']} />
+          <p className={aboutStyles['alumni-subtitle']}>
+            Distinguished graduates making an impact across various fields
+          </p>
+        </div>
+        <div className={aboutStyles['alumni-grid']}>
+          {alumniData.map((alumnus) => (
+            <div 
+              className={aboutStyles['alumni-card']} 
+              key={alumnus.id}
+            >
+              <div className={aboutStyles['alumni-img-container']}>
+                <img
+                  src={alumnus.imageUrl}
+                  alt={alumnus.name}
+                  className={aboutStyles['alumni-photo']}
+                />
+                <span className={aboutStyles['alumni-year']}>
+                  Class of {alumnus.graduationYear}
+                </span>
+              </div>
+              <div className={aboutStyles['alumni-details']}>
+                <h3 className={aboutStyles['alumni-name']}>{alumnus.name}</h3>
+                <p className={aboutStyles['alumni-position']}>{alumnus.currentPosition}</p>
+                <div className={aboutStyles['achievement-badge']}>
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z" />
+                  </svg>
+                  <span>{alumnus.achievement}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
   </div>
 );
 

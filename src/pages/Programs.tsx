@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import styles from '../styles/ProgrammesPage.module.css';
 
 const Programs: React.FC = () => {
-  const [activeDegree, setActiveDegree] = useState<'undergraduate'|'graduate'|'phd'|'certificates'>('undergraduate');
+  const [activeDegree, setActiveDegree] = useState< 'Undergraduate'|'MSc'|'Phd'|'Certificate Courses'>('Undergraduate');
 
   // Scroll to section when component mounts or when activeDegree changes
   useEffect(() => {
@@ -25,7 +25,7 @@ const Programs: React.FC = () => {
   }, []);
 
   // Handle tab click and update URL hash
-  const handleTabClick = (degree: 'undergraduate'|'graduate'|'phd'|'certificates') => {
+  const handleTabClick = (degree: 'Undergraduate'|'MSc'|'Phd'|'Certificate Courses') => {
     setActiveDegree(degree);
     window.history.replaceState(null, '', `#${degree}`);
     const element = document.getElementById(degree);
@@ -62,39 +62,39 @@ const Programs: React.FC = () => {
           {/* Degree Sub-Tabs */}
           <div className={styles['degree-tabs']}>
             <button
-              id="undergraduate"
-              className={`${styles['degree-tab']} ${activeDegree === 'undergraduate' ? styles.active : ''}`}
-              onClick={() => handleTabClick('undergraduate')}
+              id="Undergraduate"
+              className={`${styles['degree-tab']} ${activeDegree === 'Undergraduate' ? styles.active : ''}`}
+              onClick={() => handleTabClick('Undergraduate')}
             >
               Undergraduate
             </button>
             <button
-              id="graduate"
-              className={`${styles['degree-tab']} ${activeDegree === 'graduate' ? styles.active : ''}`}
-              onClick={() => handleTabClick('graduate')}
+              id="MSc"
+              className={`${styles['degree-tab']} ${activeDegree === 'MSc' ? styles.active : ''}`}
+              onClick={() => handleTabClick('MSc')}
             >
               Graduate
             </button>
             <button
-              id="phd"
-              className={`${styles['degree-tab']} ${activeDegree === 'phd' ? styles.active : ''}`}
-              onClick={() => handleTabClick('phd')}
+              id="Phd"
+              className={`${styles['degree-tab']} ${activeDegree === 'Phd' ? styles.active : ''}`}
+              onClick={() => handleTabClick('Phd')}
             >
               Doctoral
             </button>
             <button
-              id="certificates"
-              className={`${styles['degree-tab']} ${activeDegree === 'certificates' ? styles.active : ''}`}
-              onClick={() => handleTabClick('certificates')}
+              id="Certificate Courses"
+              className={`${styles['degree-tab']} ${activeDegree === 'Certificate Courses' ? styles.active : ''}`}
+              onClick={() => handleTabClick('Certificate Courses')}
             >
-              Certificates
+              Certificate Courses
             </button>
           </div>
 
           <div className={styles['programs-container']}>
 
             {/* Undergraduate */}
-            {activeDegree === 'undergraduate' && (
+            {activeDegree === 'Undergraduate' && (
               <div className={styles['program-grid']}>
                 <div className={styles['program-card']}>
                   <div className={styles['program-icon']}>
@@ -154,7 +154,7 @@ const Programs: React.FC = () => {
             )}
 
             {/* Graduate */}
-            {activeDegree === 'graduate' && (
+            {activeDegree === 'MSc' && (
               <div className={styles['program-grid']}>
                 <div className={styles['program-card']}>
                   <div className={styles['program-icon']}>
@@ -214,7 +214,7 @@ const Programs: React.FC = () => {
             )}
 
             {/* Doctoral */}
-            {activeDegree === 'phd' && (
+            {activeDegree === 'Phd' && (
               <div className={styles['program-grid']}>
                 <div className={styles['program-card']}>
                   <div className={styles['program-icon']}>
@@ -247,7 +247,7 @@ const Programs: React.FC = () => {
             )}
 
             {/* Certificates */}
-            {activeDegree === 'certificates' && (
+            {activeDegree === 'Certificate Courses' && (
               <div className={styles['certificate-grid']}>
                 <div className={styles['certificate-card']}>
                   <div className={styles['certificate-image']}>
