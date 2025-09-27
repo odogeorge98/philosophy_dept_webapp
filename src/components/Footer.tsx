@@ -85,7 +85,7 @@ const Footer: React.FC = () => {
             <li>
               <Link to="/programs#phd"><i className="fas fa-graduation-cap" /> PhD Program</Link>
             </li>
-            <li>
+            {/* <li>
               <Link to="/programs#certificates"><i className="fas fa-graduation-cap" /> Certificate Courses</Link>
             </li>
             <li>
@@ -96,7 +96,7 @@ const Footer: React.FC = () => {
             </li>
             <li>
               <Link to="/summer-school"><i className="fas fa-graduation-cap" /> Summer School</Link>
-            </li>
+            </li> */}
           </ul>
         </div>
 
@@ -125,7 +125,7 @@ const Footer: React.FC = () => {
             </li>
           </ul>
 
-          <div className={styles.newsletter}>
+          {/* <div className={styles.newsletter}>
             <h3>Newsletter</h3>
             <p>Subscribe to our newsletter for updates and events.</p>
             <form className={styles['newsletter-form']}>
@@ -138,7 +138,7 @@ const Footer: React.FC = () => {
                 <i className="fas fa-paper-plane" />
               </button>
             </form>
-          </div>
+          </div> */}
         </div>
       </div>
 

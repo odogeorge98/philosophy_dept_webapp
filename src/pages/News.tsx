@@ -1,130 +1,127 @@
-// src/components/NewsPage.tsx
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import styles from '../styles/News.module.css';
 
-const News: React.FC = () => {
-  const [searchQuery, setSearchQuery] = useState('');
+type NewsItem = {
+  id: number;
+  tag?: string | null;
+  date?: string | null;
+  title: string;
+  description: string;
+  excerpt?: string;
+  author?: string | null;
+  imageUrl?: string | null;
+};
 
-  const featuredNews = [
-    {
-      id: 1,
-      tag: 'Symposium',
-      date: 'October 15, 2024',
-      title: 'Annual Philosophy Symposium Focuses on Ethics in AI',
-      description:
-        'The Department of Philosophy hosted its annual symposium, drawing scholars from across the globe to discuss the ethical implications of artificial intelligence.',
-      author: 'Department News',
-      image: '../resources/img1.jpg',
-    },
-    {
-      id: 2,
-      tag: 'Research',
-      date: 'September 30, 2024',
-      title: 'New Research Paper Explores Externalization in Contemporary Society',
-      description:
-        "Professor Deliver's groundbreaking research examines how modern societies externalize responsibility and its philosophical implications.",
-      author: 'Research Team',
-      image:
-        'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
-    },
-    {
-      id: 3,
-      tag: 'Achievement',
-      date: 'August 01, 2024',
-      title: 'Philosophy Graduate Wins National Essay Competition',
-      description:
-        'Christopher Adams, an outstanding graduate of our Department, has been awarded first place in the prestigious National Essay Competition.',
-      author: 'Student Affairs',
-      image:
-        'https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
-    },
-  ];
+const API_BASE = process.env.REACT_APP_API_BASE || 'http://localhost:5000';
+const FALLBACK_IMAGE = '/placeholder.png';
 
-  const latestNews = [
-    {
-      id: 1,
-      date: 'October 25, 2024',
-      title: 'Annual Philosophy Symposium Focuses on Ethics in AI',
-      author: 'Dr. Arjun D. Miller',
-      description:
-        'The Department of Philosophy hosted its annual symposium, drawing scholars from across the globe to discuss the ethical implications of artificial intelligence.',
-      image:
-        'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
-    },
-    {
-      id: 2,
-      date: 'July 10, 2024',
-      title: 'Distinguished Lecturer Series Welcomes Dr. Arjun Sharma',
-      author: 'Kenneth Crompton',
-      description:
-        'Dr. Arjun Sharma delivered a compelling lecture on the philosophy of ethics, discussing contemporary moral dilemmas in our digital age.',
-      image:
-        'https://images.unsplash.com/photo-1582573618380-9de0c4d3f4d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
-    },
-    {
-      id: 3,
-      date: 'May 8, 2024',
-      title: 'Philosophy Outreach Program Engages Local High Schools',
-      author: 'Crompton Engagement',
-      description:
-        "Our department's initiative introduces philosophical concepts to secondary school students, fostering critical thinking skills.",
-      image:
-        'https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
-    },
-    {
-      id: 4,
-      date: 'April 10, 2024',
-      title: 'New Course Announcement: Philosophy of Science and Technology',
-      author: 'Academic Affairs',
-      description:
-        'Beginning next semester, students are invited to enroll in this cutting-edge course exploring the philosophical dimensions of scientific progress.',
-      image:
-        'https://images.unsplash.com/photo-1581094794329-16b125e1d71e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
-    },
-    {
-      id: 5,
-      date: 'March 18, 2024',
-      title: 'Faculty Spotlight: Dr. Chief Nwanch on Logic and Debate',
-      author: 'Michael Touw',
-      description:
-        "Discover Dr. Nwanch's journey and his passionate approach to teaching logical reasoning and debate techniques.",
-      image:
-        'https://images.unsplash.com/photo-1571260899304-425eee4c7efc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
-    },
-    {
-      id: 6,
-      date: 'January 03, 2024',
-      title: 'Alumni Profile: From Philosophy to Public Policy',
-      author: 'Alumni Institution',
-      description:
-        'Mr. Nwanch: Dr. Nwanch Guides, an alumni who successfully transitioned her philosophical training into impactful public policy work.',
-      image:
-        'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
-    },
-  ];
+// Helper to resolve image URLs returned from backend
+const resolveImageUrl = (image?: string | null) => {
+  if (!image) return FALLBACK_IMAGE;
+  if (/^https?:\/\//i.test(image)) return image;
+  let normalized = image.replace(/^\/+/, '');
+  if (!/^uploads\//i.test(normalized)) normalized = `uploads/${normalized}`;
+  return `${API_BASE}/${normalized}`;
+};
+
+// Helper to create a brief excerpt from description
+const createContentPreview = (description: string, maxLength = 120) => {
+  if (!description) return '';
+  const plainText = description.replace(/<[^>]*>/g, '');
+  if (plainText.length <= maxLength) return plainText;
+  return plainText.substring(0, maxLength) + '...';
+};
+
+const NewsPage: React.FC = () => {
+  const [news, setNews] = useState<NewsItem[]>([]);
+  const [query, setQuery] = useState('');
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchNews = async () => {
+      try {
+        setIsLoading(true);
+        const res = await fetch(`${API_BASE}/api/news`);
+        if (!res.ok) throw new Error('Failed to fetch news');
+        const data: NewsItem[] = await res.json();
+        
+        // Enhance news items with content preview
+        const enhancedData = data.map(item => ({
+          ...item,
+          excerpt: createContentPreview(item.description)
+        }));
+        
+        setNews(enhancedData);
+        setError(null);
+      } catch (err) {
+        console.error(err);
+        setError(err instanceof Error ? err.message : 'Unknown error');
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchNews();
+  }, []);
+
+  // Filter news based on search query
+  const filtered = news.filter(n =>
+    (n.title || '').toLowerCase().includes(query.toLowerCase()) ||
+    (n.description || '').toLowerCase().includes(query.toLowerCase()) ||
+    (n.author || '').toLowerCase().includes(query.toLowerCase())
+  );
+
+  const featured = filtered.slice(0, 3);
+  const latest = filtered.slice(3);
+
+  if (isLoading) {
+    return (
+      <div className={styles.newsPage}>
+        <div className={styles.loadingContainer}>
+          <div className={styles.loadingSpinner}></div>
+          <p>Loading news...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className={styles.newsPage}>
+        <div className={styles.errorContainer}>
+          <h2>Unable to Load News</h2>
+          <p>{error}</p>
+          <button onClick={() => window.location.reload()} className={styles.retryButton}>
+            Try Again
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className={styles['news-page']}>
-      {/* Header */}<br/>
-            <br/>
-      <header className={styles['news-header']}>
-        <div className={styles['header-overlay']}>
-          
-          <div className={styles['header-content']}>
-            <h1 className={styles['news-title']}>
-              University of Calabar Philosophy Department: Shaping Thought, Inspiring Action
+    <div className={styles.newsPage}>
+      <header className={styles.newsHeader}>
+        <div className={styles.headerOverlay}>
+          <div className={styles.headerContent}>
+            <h1 className={styles.newsTitle}>
+              Philosophy Department News & Events
             </h1>
-            <div className={styles['search-container']}>
+            <p className={styles.headerSubtitle}>
+              Stay updated with the latest happenings in our department
+            </p>
+            <div className={styles.searchContainer}>
               <input
                 type="text"
                 placeholder="Search news, events, faculty..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className={styles['search-input']}
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                className={styles.searchInput}
               />
-              <button className={styles['search-button']}>
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5z" />
+              <button className={styles.searchButton}>
+                <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                  <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 极速赛车开奖直播 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5z" />
                 </svg>
               </button>
             </div>
@@ -132,53 +129,77 @@ const News: React.FC = () => {
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className={styles['news-container']}>
-        {/* Featured Stories */}
-        <section className={styles['featured-stories']}>
-          <h2 className={styles['section-title']}>Featured Stories</h2>
-          <div className={styles['stories-grid']}>
-            {featuredNews.map((item) => (
-              <div className={styles['story-card']} key={item.id}>
-                <div
-                  className={styles['story-image']}
-                  style={{ backgroundImage: `url(${item.image})` }}
-                />
-                <div className={styles['story-content']}>
-                  <div className={styles['story-tag']}>{item.tag}</div>
-                  <div className={styles['story-date']}>{item.date}</div>
-                  <h3 className={styles['story-title']}>{item.title}</h3>
-                  <p className={styles['story-desc']}>{item.description}</p>
-                  <a href="#" className={styles['read-more']}>
+      <main className={styles.newsContainer}>
+        <section className={styles.featuredStories}>
+          <h2 className={styles.sectionTitle}>Featured Stories</h2>
+          <div className={styles.storiesGrid}>
+            {featured.length === 0 && (
+              <div className={styles.emptyState}>
+                <p>No featured stories found.</p>
+              </div>
+            )}
+            {featured.map((item) => (
+              <div className={styles.storyCard} key={item.id}>
+                <div className={styles.imageContainer}>
+                  <img
+                    src={resolveImageUrl(item.imageUrl)}
+                    alt={item.title}
+                    className={styles.storyImage}
+                    onError={(e) => { e.currentTarget.src = FALLBACK_IMAGE; }}
+                  />
+                  <div className={styles.overlayContent}>
+                    {item.tag && <div className={styles.storyTag}>{item.tag}</div>}
+                    {item.date && <div className={styles.storyDate}>{item.date}</div>}
+                  </div>
+                </div>
+                <div className={styles.storyContent}>
+                  <h3 className={styles.storyTitle}>{item.title}</h3>
+                  <p className={styles.contentPreview}>
+                    {item.excerpt}
+                  </p>
+                  <Link to={`/news/${item.id}`} className={styles.readMore}>
                     Read More →
-                  </a>
+                  </Link>
                 </div>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Latest News */}
-        <section className={styles['latest-news']}>
-          <div className={styles['section-header']}>
-            <h2 className={styles['section-title']}>Latest News</h2>
+        <section className={styles.latestNews}>
+          <div className={styles.sectionHeader}>
+            <h2 className={styles.sectionTitle}>Latest News</h2>
             <div className={styles.divider} />
           </div>
-          <div className={styles['news-grid']}>
-            {latestNews.map((item) => (
-              <div className={styles['news-card']} key={item.id}>
-                <div
-                  className={styles['news-image']}
-                  style={{ backgroundImage: `url(${item.image})` }}
-                />
-                <div className={styles['news-content']}>
-                  <div className={styles['news-date']}>{item.date}</div>
-                  <h3 className={styles['news-heading']}>{item.title}</h3>
-                  <p className={styles['news-author']}>by {item.author}</p>
-                  <p className={styles['news-desc']}>{item.description}</p>
-                  <a href="#" className={styles['read-more']}>
-                    Read More →
-                  </a>
+
+          <div className={styles.newsGrid}>
+            {latest.length === 0 && (
+              <div className={styles.emptyState}>
+                <p>No news items found.</p>
+              </div>
+            )}
+            {latest.map((item) => (
+              <div className={styles.newsCard} key={item.id}>
+                <div className={styles.newsImageContainer}>
+                  <img
+                    src={resolveImageUrl(item.imageUrl)}
+                    alt={item.title}
+                    className={styles.newsImage}
+                    onError={(e) => { e.currentTarget.src = FALLBACK_IMAGE; }}
+                  />
+                </div>
+                <div className={styles.newsContent}>
+                  {item.date && <div className={styles.newsDate}>{item.date}</div>}
+                  <h3 className={styles.newsHeading}>{item.title}</h3>
+                  <p className={styles.contentPreview}>
+                    {item.excerpt}
+                  </p>
+                  <div className={styles.newsFooter}>
+                    {item.author && <p className={styles.newsAuthor}>by {item.author}</p>}
+                    <Link to={`/news/${item.id}`} className={styles.readMore}>
+                      Read More →
+                    </Link>
+                  </div>
                 </div>
               </div>
             ))}
@@ -189,4 +210,4 @@ const News: React.FC = () => {
   );
 };
 
-export default News;
+export default NewsPage;

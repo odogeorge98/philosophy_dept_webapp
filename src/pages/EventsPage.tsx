@@ -1,3 +1,4 @@
+// Updated EventsPage (complete code, now fetches from API)
 import React, { useState, useEffect } from 'react';
 import styles from '../styles/EventsPage.module.css';
 
@@ -35,6 +36,8 @@ interface FeaturedEvent {
   category: 'Conference' | 'Workshop' | 'Fair';
 }
 
+const API_BASE = process.env.REACT_APP_API_BASE || 'http://localhost:5000';
+
 const EventsPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'conferences' | 'workshops' | 'fairs' | 'announcements'>('conferences');
   
@@ -42,128 +45,49 @@ const EventsPage: React.FC = () => {
   const [featuredEvents, setFeaturedEvents] = useState<FeaturedEvent[]>([]);
 
   // Event data with explicit type
-  const events: EventsData = {
-    conferences: [
-      {
-        id: 1,
-        title: 'Annual Philosophy Conference',
-        date: '2025-10-15',
-        time: '9:00 AM - 5:00 PM',
-        location: 'University Auditorium',
-        description:
-          'Join us for our flagship event featuring renowned philosophers discussing contemporary ethical dilemmas in technology.',
-        status: 'Upcoming',
-      },
-      {
-        id: 2,
-        title: 'International Ethics Symposium',
-        date: '2025-11-20',
-        time: '10:00 AM - 4:00 PM',
-        location: 'Philosophy Hall, Room 101',
-        description:
-          'Global experts explore the future of ethics in an increasingly digital world.',
-        status: 'Registration Open',
-      },
-      {
-        id: 3,
-        title: 'History of Philosophy Colloquium',
-        date: '2025-09-30',
-        time: '2:00 PM - 6:00 PM',
-        location: 'Library Conference Center',
-        description:
-          'Deep dive into the evolution of philosophical thought from ancient to modern times.',
-        status: 'Upcoming',
-      },
-    ],
-    workshops: [
-      {
-        id: 1,
-        title: 'Logic and Critical Thinking Workshop',
-        date: '2025-10-05',
-        time: '3:00 PM - 5:00 PM',
-        location: 'Philosophy Hall, Room 205',
-        description:
-          'Develop essential reasoning skills through practical exercises and group discussions.',
-        status: 'Open',
-      },
-      {
-        id: 2,
-        title: 'Academic Writing for Philosophers',
-        date: '2025-11-12',
-        time: '1:00 PM - 4:00 PM',
-        location: 'Writing Center',
-        description:
-          'Master the art of philosophical writing with guidance from published faculty members.',
-        status: 'Registration Open',
-      },
-      {
-        id: 3,
-        title: 'Ethics Bowl Training Session',
-        date: '2025-09-25',
-        time: '4:00 PM - 6:00 PM',
-        location: 'Debate Hall',
-        description:
-          'Prepare for the regional ethics competition with our coaching team.',
-        status: 'Limited Spots',
-      },
-    ],
-    fairs: [
-      {
-        id: 1,
-        title: 'Graduate School Fair',
-        date: '2025-10-18',
-        time: '11:00 AM - 2:00 PM',
-        location: 'Student Union Building',
-        description:
-          'Meet representatives from top philosophy graduate programs across the country.',
-        status: 'Upcoming',
-      },
-      {
-        id: 2,
-        title: 'Research Opportunities Fair',
-        date: '2025-11-05',
-        time: '10:00 AM - 1:00 PM',
-        location: 'Research Commons',
-        description:
-          'Discover research positions and projects within the philosophy department.',
-        status: 'Open',
-      },
-    ],
-    announcements: [
-      {
-        id: 1,
-        title: 'New Philosophy Journal Launch',
-        date: '2025-09-15',
-        description:
-          "The department is proud to announce the launch of 'Contemporary Philosophical Thought', our new peer-reviewed journal.",
-        category: 'Department News',
-      },
-      {
-        id: 2,
-        title: 'Call for Papers: Ethics in AI',
-        date: '2025-10-01',
-        description:
-          'Submit your papers for the special issue on Artificial Intelligence and Moral Philosophy. Deadline: December 15, 2025.',
-        category: 'Research',
-      },
-      {
-        id: 3,
-        title: 'Visiting Scholar Program Applications Open',
-        date: '2025-09-18',
-        description:
-          'Apply for our visiting scholar program for Spring 2026. Deadline: October 30, 2025.',
-        category: 'Opportunities',
-      },
-      {
-        id: 4,
-        title: 'Department Office Hours Update',
-        date: '2025-09-20',
-        description:
-          'During midterms, additional office hours will be available. Check the department portal for schedules.',
-        category: 'Department News',
-      },
-    ],
-  };
+  const [events, setEvents] = useState<EventsData>({
+    conferences: [],
+    workshops: [],
+    fairs: [],
+    announcements: []
+  });
+
+  useEffect(() => {
+    const fetchEvents = async () => {
+      try {
+        const res = await fetch(`${API_BASE}/api/events`);
+        if (!res.ok) throw new Error('Failed to fetch events');
+        const data = await res.json();
+        const grouped: EventsData = data.reduce((acc: EventsData, ev: any) => {
+          if (ev.type === 'announcement') {
+            acc.announcements.push({
+              id: ev.id,
+              title: ev.title,
+              date: ev.date,
+              description: ev.description,
+              category: ev.category || ''
+            });
+          } else {
+            const plural = ev.type + 's' as 'conferences' | 'workshops' | 'fairs';
+            acc[plural].push({
+              id: ev.id,
+              title: ev.title,
+              date: ev.date,
+              time: ev.time || '',
+              location: ev.location || '',
+              description: ev.description,
+              status: ev.status || ''
+            });
+          }
+          return acc;
+        }, { conferences: [], workshops: [], fairs: [], announcements: [] });
+        setEvents(grouped);
+      } catch (err) {
+        console.error('Error fetching events:', err);
+      }
+    };
+    fetchEvents();
+  }, []);
 
   useEffect(() => {
     const allStandardEvents = [
